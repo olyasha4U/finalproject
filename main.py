@@ -1,7 +1,9 @@
 
 
-import requests, sqlite3, random
+import requests, sqlite3, random, colorama
 from bs4 import BeautifulSoup
+from colorama import init, Fore, Back
+init(autoreset=True)
 connection =sqlite3.connect("Final_DB",timeout=5)
 cur = connection.cursor()
 response=requests.get("http://quotes.toscrape.com/")
@@ -42,7 +44,7 @@ class QuizGame:
         score = 0
         for score in range(num_questions):
             quote_text, options, correct_author = self.generate_question()
-            print("Питання : Хто автор цієї цитати?")
+            print(Fore.GREEN +"Питання : Хто автор цієї цитати?")
             score += 1
             print(f"{quote_text}")
             print(f"Варіанти відповіді : {options}")
@@ -50,16 +52,16 @@ class QuizGame:
             us_answer = (input("Ваша відповідь : "))
 
             if us_answer == correct_author:
-                print("Привильно ")
+                print("Прaвильно ")
                 print(f"Кількість спроб:{score}/{num_questions}")
             else:
-                print(f"Неправильно ! Правильна відповідь {correct_author}")
+                print(Fore.RED +f"Неправильно ! Правильна відповідь {correct_author}")
                 print(f"Кількість спроб:{score}/{num_questions}")
-        print(f"Гру завершено в вас закінчились спроби  {score}/{num_questions}")
+        print(Back.CYAN +f"Гру завершено в вас закінчились спроби  {score}/{num_questions}")
 game = QuizGame(connection)
 game.start(num_questions=5)
 
-print("1 - показати всі цитати 2 - додати свою цитату")
+print(Fore.BLUE +"1 - показати всі цитати 2 - додати свою цитату")
 m=(input())
 try:
 
@@ -76,7 +78,7 @@ try:
         print(all_quotes)
 
 except :
-    print("Ви ввели не число перезапустіть програму ")
+    print(Back.RED+"Ви ввели не число перезапустіть програму ")
 
 
 
